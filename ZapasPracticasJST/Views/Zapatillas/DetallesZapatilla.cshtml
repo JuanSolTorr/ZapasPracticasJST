@@ -1,0 +1,26 @@
+﻿@model Zapatilla
+
+@{
+    ViewData["Title"] = "Detalles de la Zapatilla";
+}
+
+<h1>Detalles de la Zapatilla</h1>
+
+<ul class="list-group">
+    <li class="list-group-item"><strong>Nombre:</strong> @Model.Nombre</li>
+    <li class="list-group-item">@Model.Descripcion</li>
+    <li class="list-group-item"><strong>Precio:</strong> $@Model.Precio</li>
+</ul>
+
+<div id="partial"></div>
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            let idZapatilla = '@Model.IdProducto';
+
+            $.get('@Url.Action("PaginacionImagenesZapatilla", "Zapatillas")', { idproducto: idZapatilla, posicion: 1 }, function (data) {
+                $('#partial').html(data);
+            });
+        });
+    </script>
+}

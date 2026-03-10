@@ -1,0 +1,18 @@
+﻿@model List<Zapatilla>
+
+@{
+    ViewData["Title"] = "Zapatillas";
+}
+
+<h1>Zapatillas</h1>
+
+<div>
+    <ul class="list-group">
+        @foreach (var zapatilla in Model)
+        {
+            <li class="list-group-item">
+                <a asp-controller="Zapatillas" asp-action="DetallesZapatilla" asp-route-idzapatilla="@zapatilla.IdProducto" class="btn btn-success">Zapatilla: @zapatilla.Nombre</a>
+            </li>
+        }
+    </ul>
+</div>

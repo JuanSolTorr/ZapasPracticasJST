@@ -1,0 +1,58 @@
+﻿@model ModelZapatillaImagen
+@{
+    int primero = (int)ViewData["PRIMERO"];
+    int anterior = (int)ViewData["ANTERIOR"];
+    int siguiente = (int)ViewData["SIGUIENTE"];
+    int ultimo = (int)ViewData["ULTIMO"];
+
+    int numRegistros = 0;
+    int posicion = 1;
+    int idproducto = 0;
+
+    if (ViewData["REGISTROS"] != null)
+    {
+        numRegistros = (int)ViewData["REGISTROS"];
+        posicion = (int)ViewData["POSICION"];
+        idproducto = (int)ViewData["IDPRODUCTO"];
+    }
+}
+
+<div>
+    <img src="@Model.ImagenZapatilla?.Imagen" alt="Imagen de zapatilla" style="width: 250px; height: 250px" />
+</div>
+
+<div class="mt-3">
+    <p>Imagen @ViewData["POSICION"] de @ViewData["REGISTROS"]</p>
+    <button class="btn btn-primary" id="primero">Primero</button>
+    <button class="btn btn-primary" id="Anterior">Anterior</button>
+    <button class="btn btn-primary" id="Siguiente">Siguiente</button>
+    <button class="btn btn-primary" id="Ultimo">Ultimo</button>
+</div>
+
+<script>
+    $(document).ready(function() {
+        let idProd = @idproducto;
+
+        function cargarImagen(pos) {
+            $.get('@Url.Action("PaginacionImagenesZapatilla", "Zapatillas")', { idproducto: idProd, posicion: pos }, function(data) {
+                $('#partial').html(data);
+            });
+        }
+
+        $('#primero').click(function() {
+            cargarImagen(@primero);
+        });
+
+        $('#Anterior').click(function() {
+            cargarImagen(@anterior);
+        });
+
+        $('#Siguiente').click(function() {
+            cargarImagen(@siguiente);
+        });
+
+        $('#Ultimo').click(function() {
+            cargarImagen(@ultimo);
+        });
+    });
+</script>
